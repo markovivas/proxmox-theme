@@ -1,7 +1,7 @@
 {
     "generator": "Proxmox VE Dashboard",
     "version": "1.0.0",
-    "exported": "2026-12-03 14:57:26",
+    "exported": "2026-12-03 15:46:30",
     "settings": {
         "host": "http://proxmox.marcovivas.online",
         "user": "root@pam",
@@ -125,6 +125,12 @@
                 "icon": "",
                 "port": "192.168.2.100:8000",
                 "domain": "https://notas.marcovivas.online/"
+            },
+            {
+                "name": "Wallos",
+                "icon": "",
+                "port": "192.168.2.100:8282",
+                "domain": "https://contas.marcovivas.online/login.php"
             }
         ],
         "storages_custom": [],

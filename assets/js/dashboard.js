@@ -60,6 +60,7 @@
     [['qbittorrent'], 'img/qbittorrent.svg'],
     [['metube'], 'img/metube.svg'],
     [['notediscovery', 'note'], 'img/notediscovery.svg'],
+    [['wallos'], 'img/wallos.svg'],
     [['arquivo', 'filebrowser'], 'img/filebrowser.svg'],
   ];
   function matchIcon(name, rules, fallback) {

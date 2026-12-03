@@ -118,4 +118,23 @@ function pvd_fix_svg_mime_check( $data, $file, $filename, $mimes ) {
 }
 add_filter( 'wp_check_filetype_and_ext', 'pvd_fix_svg_mime_check', 10, 4 );
 
+function pvd_render_favicon() {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	$options = pvd_get_options();
+	$icon    = ! empty( $options['server_icon'] ) ? $options['server_icon'] : PVD_URI . '/img/proxmox.svg';
+	$path    = (string) wp_parse_url( $icon, PHP_URL_PATH );
+	$ext     = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+	$mimes   = array(
+		'svg'  => 'image/svg+xml',
+		'png'  => 'image/png',
+		'ico'  => 'image/x-icon',
+		'webp' => 'image/webp',
+	);
+	$type_attr = isset( $mimes[ $ext ] ) ? ' type="' . esc_attr( $mimes[ $ext ] ) . '"' : '';
+	echo '<link rel="icon" href="' . esc_url( $icon ) . '"' . $type_attr . " />\n";
+}
+add_action( 'wp_head', 'pvd_render_favicon', 5 );
+
 // SSL verification is controlled by the admin setting; default false for self-signed local Proxmox.

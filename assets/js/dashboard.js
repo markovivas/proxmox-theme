@@ -41,32 +41,38 @@
     }
     return esc(icon || '▣');
   }
-  function defaultIconForContainer(name) {
-    const n = String(name||'').toLowerCase();
-    if (n.includes('docker')) return cfg.themeUri ? cfg.themeUri + '/img/docker.svg' : 'img/docker.svg';
-    if (n.includes('cloudflared')) return 'img/cloudflare.svg';
-    if (n.includes('pihole') || n.includes('pi-hole')) return 'img/pi-hole.svg';
-    if (n.includes('vaultwarden')) return 'img/vaultwarden.svg';
-    if (n.includes('wordpress')) return 'img/wordpress.svg';
-    if (n.includes('gitea')) return 'img/gitea.svg';
-    return 'img/box.svg';
-  }
-  function defaultIconForDocker(name) {
-    const n = String(name||'').toLowerCase();
-    if (n.includes('portainer')) return 'img/portainer.svg';
-    if (n.includes('gitea')) return 'img/gitea.svg';
-    if (n.includes('jellyfin')) return 'img/jellyfin.svg';
-    if (n.includes('qbittorrent')) return 'img/qbittorrent.svg';
-    if (n.includes('metube')) return 'img/metube.svg';
-    if (n.includes('navidrome')) return 'img/navidrome.svg';
-    if (n.includes('note')) return 'img/notes.svg';
-    if (n.includes('arquivo') || n.includes('filebrowser')) return 'img/filebrowser.svg';
-    return 'img/files.svg';
+  const CONTAINER_ICON_RULES = [
+    [['ubuntu'], 'img/ubuntu.svg'],
+    [['docker'], 'img/docker.svg'],
+    [['cloudflared', 'cloudflare'], 'img/cloudflare.svg'],
+    [['pihole', 'pi-hole'], 'img/pi-hole.svg'],
+    [['vaultwarden'], 'img/vaultwarden.svg'],
+    [['wordpress'], 'img/wordpress.svg'],
+    [['gitea mirror', 'gitea-mirror'], 'img/gitea-mirror.svg'],
+    [['gitea'], 'img/gitea.svg'],
+    [['endurain', 'endurian'], 'img/endurain.svg'],
+    [['proxmox'], 'img/proxmox.svg'],
+  ];
+  const DOCKER_ICON_RULES = [
+    [['gitea mirror', 'gitea-mirror'], 'img/gitea-mirror.svg'],
+    [['gitea'], 'img/gitea.svg'],
+    [['jellyfin'], 'img/jellyfin.svg'],
+    [['qbittorrent'], 'img/qbittorrent.svg'],
+    [['metube'], 'img/metube.svg'],
+    [['notediscovery', 'note'], 'img/notediscovery.svg'],
+    [['arquivo', 'filebrowser'], 'img/filebrowser.svg'],
+  ];
+  function matchIcon(name, rules, fallback) {
+    const n = String(name || '').toLowerCase();
+    const hit = rules.find(([keys]) => keys.some(k => n.includes(k)));
+    return hit ? hit[1] : fallback;
   }
   function resolveIcon(icon, fallbackName, type) {
     if (icon && String(icon).trim()) return icon;
     const base = (cfg.themeUri || '').replace(/\/$/, '');
-    const file = type === 'docker' ? defaultIconForDocker(fallbackName) : defaultIconForContainer(fallbackName);
+    const file = type === 'docker'
+      ? matchIcon(fallbackName, DOCKER_ICON_RULES, 'img/files.svg')
+      : matchIcon(fallbackName, CONTAINER_ICON_RULES, 'img/box.svg');
     return base ? base + '/' + file : file;
   }
 

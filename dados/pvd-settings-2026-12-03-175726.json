@@ -1,0 +1,164 @@
+{
+    "generator": "Proxmox VE Dashboard",
+    "version": "1.0.0",
+    "exported": "2026-12-03 14:57:26",
+    "settings": {
+        "host": "http://proxmox.marcovivas.online",
+        "user": "root@pam",
+        "token_id": "root@pam!wordpress",
+        "token_secret": "",
+        "refresh_interval": 10,
+        "sslverify": false,
+        "brand_name": "PROXMOX",
+        "brand_title": "MAPA DA INFRAESTRUTURA",
+        "brand_subtitle": "AMBIENTE HOMELAB",
+        "footer_text": "Mapa da infraestrutura • Homelab",
+        "server_ip": "192.168.2.50",
+        "server_so": "Proxmox VE 9.2.20",
+        "server_fn": "Virtualização",
+        "server_mac": "f0:4d:a2:e6:64:5e",
+        "server_url": "proxmox.marcovivas.online",
+        "server_status": "AMBIENTE ESTÁVEL e CENTRALIZADO PARA TODOS OS SERVIÇOS.",
+        "server_icon": "",
+        "router_ip": "192.168.2.1",
+        "router_label": "ROTEADOR",
+        "switch_label": "SWITCH",
+        "lan_network": "192.168.2.0/24",
+        "containers": [
+            {
+                "id": "100",
+                "name": "Ubuntu Server",
+                "icon": "",
+                "ip": "192.168.2.100",
+                "mac": "02:AA:BB:CC:01:00",
+                "url": "ubuntu.marcovivas.online",
+                "fn": "Hospeda todos os serviços Docker"
+            },
+            {
+                "id": "101",
+                "name": "Cloudflared",
+                "icon": "",
+                "ip": "192.168.2.101",
+                "mac": "02:AA:BB:CC:01:01",
+                "url": "—",
+                "fn": "Túnel seguro para Cloudflare (acesso externo)"
+            },
+            {
+                "id": "102",
+                "name": "Pi-hole",
+                "icon": "",
+                "ip": "192.168.2.102",
+                "mac": "02:AA:BB:CC:01:02",
+                "url": "—",
+                "fn": "DNS da rede • Bloqueio de anúncios"
+            },
+            {
+                "id": "103",
+                "name": "Vaultwarden",
+                "icon": "",
+                "ip": "192.168.2.103",
+                "mac": "02:AA:BB:CC:01:03",
+                "url": "senhas.marcovivas.online",
+                "fn": "Gerenciador de senhas (Bitwarden)"
+            },
+            {
+                "id": "104",
+                "name": "WordPress",
+                "icon": "",
+                "ip": "192.168.2.104",
+                "mac": "02:aa:bb:cc:01:04",
+                "url": "wp.marcovivas.online",
+                "fn": "Hospedagem do site WordPress"
+            },
+            {
+                "id": "105",
+                "name": "Gitea Mirror",
+                "icon": "",
+                "ip": "192.168.2.105:4321",
+                "mac": "02:aa:bb:cc:01:05",
+                "url": "giteamirror.marcovivas.online",
+                "fn": "Sincroniza automaticamente entre Gitea e GitHub"
+            },
+            {
+                "id": "106",
+                "name": "Endurian",
+                "icon": "https://avatars.githubusercontent.com/u/249106435?s=200&v=4",
+                "ip": "192.168.2.106",
+                "mac": "02:aa:bb:cc:01:06",
+                "url": "endurain.marcovivas.online",
+                "fn": "Rastreador de atividades físicas"
+            }
+        ],
+        "docker_services": [
+            {
+                "name": "Jellyfin",
+                "icon": "",
+                "port": "192.168.2.100:8096",
+                "domain": "https://jellyfin.marcovivas.online"
+            },
+            {
+                "name": "qBittorrent",
+                "icon": "",
+                "port": "192.168.2.100:8080",
+                "domain": "https://torrent.marcovivas.online/"
+            },
+            {
+                "name": "FileBrowser",
+                "icon": "",
+                "port": "192.168.2.100:8087",
+                "domain": "https://arquivos.marcovivas.online/"
+            },
+            {
+                "name": "Gitea",
+                "icon": "",
+                "port": "192.168.2.100:3000",
+                "domain": "https://gitea.marcovivas.online/"
+            },
+            {
+                "name": "Metube",
+                "icon": "",
+                "port": "192.168.2.100:8085",
+                "domain": "https://metube.marcovivas.online/"
+            },
+            {
+                "name": "Notediscovery",
+                "icon": "",
+                "port": "192.168.2.100:8000",
+                "domain": "https://notas.marcovivas.online/"
+            }
+        ],
+        "storages_custom": [],
+        "legend_items": [
+            {
+                "tag": "LXC",
+                "color": "lxc",
+                "label": "Linux Container"
+            },
+            {
+                "tag": "IP",
+                "color": "ip",
+                "label": "Endereço IP na rede local"
+            },
+            {
+                "tag": "URL",
+                "color": "url",
+                "label": "Acesso via domínio (externo)"
+            },
+            {
+                "tag": "VM",
+                "color": "vm",
+                "label": "Máquina Virtual"
+            },
+            {
+                "tag": "MAC",
+                "color": "mac",
+                "label": "Endereço MAC do Container"
+            },
+            {
+                "tag": "Porta",
+                "color": "port",
+                "label": "Porta do serviço no host"
+            }
+        ]
+    }
+}
